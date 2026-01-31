@@ -1,36 +1,69 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Market Insight Pro V3 - 使用教程
 
-## Getting Started
+欢迎使用 **Market Insight Pro V3**。这是一个基于 AI 辅助的个人股票分析看板，为您提供实时行情、技术分析指标 (MA5/MA10) 以及自动化的买卖信号建议。
 
-First, run the development server:
+## 🚀 快速开始
 
+### 1. 启动项目
+您可以通过以下两种方式启动：
+
+**方式一：一键启动 (推荐)**
+双击项目根目录下的 `run_stock.bat` 文件。
+> *注意：浏览器可能会立刻打开并在几秒钟内显示 "Connection Refused"。请不要关闭，只需等待约 10-20 秒后刷新页面即可。*
+
+**方式二：命令行启动**
+在终端中运行：
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+启动成功后，打开浏览器访问：[http://localhost:5050](http://localhost:5050)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 💡 功能指南
 
-## Learn More
+### 1. 股票搜索 (Search)
+在页面顶部的搜索框中输入股票代码。支持全球主要市场的股票：
 
-To learn more about Next.js, take a look at the following resources:
+*   **美股**: 直接输入代码，例如 `AAPL` (苹果), `TSLA` (特斯拉), `NVDA` (英伟达)。
+*   **A股 (沪深)**: 需要加上后缀 `.SS` (上海) 或 `.SZ` (深圳)。
+    *   例如：茅台请输入 `600519.SS`。
+    *   例如：宁德时代请输入 `300750.SZ`。
+*   **港股**: 使用 4 位代码加 `.HK` 后缀。
+    *   例如：腾讯请输入 `0700.HK`。
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### 2. 交互式 K 线图 (Interactive Chart)
+图表展示了过去 30 天的价格走势：
+*   **实线 (Price)**: 每日收盘价。
+*   **绿色虚线 (MA5)**: 5日移动平均线。
+*   **趋势判断**: 观察实线与虚线的位置关系。如果实线强势站上虚线，通常代表上涨趋势。
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### 3. 智能分析卡片 (Smart Insight Card)
+右侧的面板会根据最新的数据自动生成交易建议：
 
-## Deploy on Vercel
+*   <span style="color:#10b981; font-weight:bold">STRONG BUY (强势看多)</span>:
+    *   当 **当前价格 > MA5** 且 **MA5 > MA10** 时触发。
+    *   含义：短期动能强劲，处于上升通道。
+*   <span style="color:#ef4444; font-weight:bold">SELL (卖出预警)</span>:
+    *   当 **当前价格 < MA10** 时触发。
+    *   含义：跌破重要支撑位，建议规避风险。
+*   <span style="color:#eab308; font-weight:bold">HOLD (观望)</span>:
+    *   其他情况。市场方向不明朗，建议多看少动。
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## ❓ 常见问题
+
+**Q: 为什么搜索某些代码显示 "No data found"?**
+A: 请检查代码后缀是否正确（如 A 股必须加 `.SS` 或 `.SZ`）。另外，雅虎财经的数据可能对某些冷门股票有延迟。
+
+**Q: 为什么图表加载慢？**
+A: 数据是从雅虎财经实时获取的，取决于您的网络连接速度。
+
+**Q: 怎么看更多历史数据？**
+A: 目前版本 V3 设定为专注“短期趋势”，因此默认只展示过去 1 个月的数据以便于观察短期均线变化。
+
+---
+
+*Market Insight Pro V3 - Turn Data into Insights.*
